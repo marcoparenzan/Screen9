@@ -1,3 +1,4 @@
+using QBSharp.Screen9Bindings;
 using System.Diagnostics;
 using System.Text;
 using Screen9;
@@ -21,7 +22,7 @@ public sealed class ConsoleLibRuntimeTests
     [Fact]
     public async Task ScreenApiUsesRealConsoleLibModelAndInjectedRenderer()
     {
-        var renderer = new Renderer(); var host = new StandardLibraryHost(new() { LoadConfiguration = false }, renderer: renderer);
+        var renderer = new Renderer(); var host = Screen9Library.CreateHost(new() { LoadConfiguration = false }, renderer: renderer);
         await using var session = new ScriptEngine().CreateSession(await host.CreateBindingsAsync());
         await session.ExecuteAsync(new("""
             Dim c = Screen.Create(20, 12)
@@ -60,7 +61,7 @@ public sealed class ConsoleLibRuntimeTests
     [InlineData("Screen.Render(c)")]
     public async Task InvalidCanvasCallsAreSourceDiagnosticsAndDoNotNeedNativeConsole(string expression)
     {
-        await using var session = new ScriptEngine().CreateSession(await new StandardLibraryHost(new() { LoadConfiguration = false }).CreateBindingsAsync());
+        await using var session = new ScriptEngine().CreateSession(await Screen9Library.CreateHost(new() { LoadConfiguration = false }).CreateBindingsAsync());
         await session.ExecuteAsync(new("Dim c = Screen.Create(10, 10)"));
         var error = await Assert.ThrowsAsync<ScriptRuntimeException>(async () => await session.EvaluateAsync(new(expression, "canvas.bas")));
         Assert.Equal("canvas.bas", error.Diagnostic.Span.File); Assert.Equal("QBS2001", error.Diagnostic.Code);
@@ -85,7 +86,7 @@ public sealed class ConsoleLibRuntimeTests
         await Assert.ThrowsAsync<InvalidOperationException>(async () => await ui.InputBoxAsync("Name", "", default)); Assert.Equal("unused", input.ReadLine());
         using var cts = new CancellationTokenSource(); cts.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await ui.MessageBoxAsync("Title", "Message", cts.Token)); Assert.Empty(output.ToString());
-        await using var session = new ScriptEngine().CreateSession(await new StandardLibraryHost(new() { LoadConfiguration = false }).CreateBindingsAsync());
+        await using var session = new ScriptEngine().CreateSession(await Screen9Library.CreateHost(new() { LoadConfiguration = false }).CreateBindingsAsync());
         await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await session.EvaluateAsync(new("Screen.Create(2,2)"), cts.Token));
     }
     [Fact]
@@ -114,3 +115,6 @@ public sealed class ConsoleLibRuntimeTests
         Assert.Equal("Completed", (await runner.WaitAsync()).Status); Assert.True(runner.TryReadOutput(out var first)); Assert.Equal("HELLO", first);
     }
 }
+
+
+

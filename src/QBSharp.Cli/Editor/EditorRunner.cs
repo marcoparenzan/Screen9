@@ -1,3 +1,4 @@
+using QBSharp.Screen9Bindings;
 using System.Collections.Concurrent;
 using QBSharp.AI;
 using System.Globalization;
@@ -64,7 +65,7 @@ public sealed class EditorRunner(RalfHost? ralfHost = null, Func<PCTone,Cancella
                 if(dialect=="qbasic")pixels=window?.Invoke();
                 using var sink = new RunWriter(this);
                 var scriptConsole = new TextConsole(sink);
-                var bindings = await new StandardLibraryHost(ui: new RunUi(this), renderer: new TextCanvasRenderer(sink, new(300, 100))).CreateBindingsAsync(token);
+                var bindings = await Screen9Library.CreateHost(ui: new RunUi(this), renderer: new TextCanvasRenderer(sink, new(300, 100))).CreateBindingsAsync(token);
                 (ralfHost ?? RalfHost.FromConfiguration()).AddBindings(bindings);
                 bindings.SetValue("Args", Array.Empty<string>());
                 bindings.RegisterFunction("Print", (_, args) =>
@@ -162,3 +163,5 @@ public sealed class EditorRunner(RalfHost? ralfHost = null, Func<PCTone,Cancella
         { token.ThrowIfCancellationRequested(); new TextConsole(new RunWriter(owner)).Progress(percent, description); return ValueTask.CompletedTask; }
     }
 }
+
+

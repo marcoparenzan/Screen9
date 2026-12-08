@@ -44,3 +44,9 @@ The engine contains the PC devices that QBSharp used to emulate on its own; the 
 
 ## Block writes and integer scaling
 `PCCanvas.PutPixels` copies a block of colour indices into the active page in one call and updates the video memory exactly as `PSet` does (a row copy for the index array, then the per-pixel VRAM encoding); it is the fast path for games that compose a whole frame themselves (5 ms for 640x480 in mode 12 against 45 ms for `PutImage`, which goes through `PSet`). `PixelWindow.IntegerScale` makes the presenter enlarge the image only by whole multiples (`FitInteger`, falling back to the 4:3 fit when the window is smaller than the source); the window also declares itself DPI aware so that Windows does not bitmap-stretch it on scaled displays.
+
+## 2026-12-08: .NET 11 and QBSharp
+
+All projects target `net11.0` (statements above that say net10 are historical). QBSharp is again part of this repository (`src/QBSharp.*`, documents in
+`docs/qbsharp`): `QBSharp.QBasic`, `QBSharp.StandardLibrary` and `QBSharp.Screen9Bindings` reference `src/Screen9` as a project, and the standard library
+takes its `Math` namespace from the `MathemaSharp.Core` package. Build output goes to `D:/Dev/BuildArtifacts/Screen9` when `D:/Dev/BuildArtifacts` exists.

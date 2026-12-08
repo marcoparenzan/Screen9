@@ -1,3 +1,15 @@
+<p align="center">
+
+> **2026-12-08.** QBSharp is part of the Screen9 repository again, on .NET 11. Solution: `Screen9.slnx`; projects: `src/QBSharp.*`;
+> samples: `samples/qbsharp`; documents: this folder. It references `src/Screen9` as a project and `MathemaSharp.Core` as a package from the
+> local feed. Statements below about .NET 10 or `src/QBSharp.slnx` are historical.
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/logo-dark.svg">
+    <img alt="QBSharp" src="branding/logo.svg" height="72">
+  </picture>
+</p>
+
 # QBSharp (QBS)
 
 An embeddable .NET 10 interpreter with a VB.NET reference syntax and a console editor in the spirit of QuickBASIC. AST execution, without Roslyn, C#/VB generation or IL emission.

@@ -1,3 +1,4 @@
+using QBSharp.Screen9Bindings;
 using System.Diagnostics;
 using QBSharp.Core.Diagnostics;
 using QBSharp.Core.Hosting;
@@ -206,7 +207,7 @@ public sealed class QBasicTests
     [Fact]
     public async Task PrintFormattingHostBindingsAndPCCanvasCanBeUsedFromDialect()
     {
-        using var output=new StringWriter();var host=await new StandardLibraryHost(new(){LoadConfiguration=false}).CreateBindingsAsync();
+        using var output=new StringWriter();var host=await Screen9Library.CreateHost(new(){LoadConfiguration=false}).CreateBindingsAsync();
         await using var session=Session(output,host:host);await session.ExecuteAsync(new("""
             PRINT "A"; "B"
             DIM c AS ANY
@@ -240,3 +241,4 @@ public sealed class QBasicTests
         Assert.Equal(0,process.ExitCode);Assert.Empty(await errors);Assert.Contains("PASS",await output);
     }
 }
+

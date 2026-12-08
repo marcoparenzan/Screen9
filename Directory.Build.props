@@ -1,0 +1,10 @@
+<Project>
+  <!-- Build output goes outside the repository on the author's machine; elsewhere the SDK defaults apply. -->
+  <PropertyGroup Condition="Exists('D:\Dev\BuildArtifacts')">
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>D:\Dev\BuildArtifacts\Screen9</ArtifactsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="Exists('D:\Dev\NuGetLocalFeed')">
+    <PackageOutputPath>D:\Dev\NuGetLocalFeed</PackageOutputPath>
+  </PropertyGroup>
+</Project>

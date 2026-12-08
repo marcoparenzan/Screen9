@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../QBSharp.StandardLibrary/QBSharp.StandardLibrary.csproj" />
+    <ProjectReference Include="../Screen9/Screen9.csproj" />
+  </ItemGroup>
+</Project>

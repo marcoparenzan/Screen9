@@ -1,8 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
@@ -14,7 +11,9 @@
     <ProjectReference Include="../QBSharp.QBasic/QBSharp.QBasic.csproj" />
     <ProjectReference Include="../QBSharp.AI/QBSharp.AI.csproj" />
     <ProjectReference Include="../QBSharp.StandardLibrary/QBSharp.StandardLibrary.csproj" />
+    <ProjectReference Include="../QBSharp.Screen9Bindings/QBSharp.Screen9Bindings.csproj" />
     <ProjectReference Include="../QBSharp.Cli/QBSharp.Cli.csproj" />
+    <ProjectReference Include="../QBSharp.CodeSharp/QBSharp.CodeSharp.csproj" />
     <ProjectReference Include="../QBSharp.TerminalHarness/QBSharp.TerminalHarness.csproj" />
   </ItemGroup>
   <ItemGroup>
@@ -23,3 +22,6 @@
     <None Include="../../samples/qbsharp/Gorilla/GORILLA.BAS" Link="samples/GORILLA.BAS" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
+
+
+

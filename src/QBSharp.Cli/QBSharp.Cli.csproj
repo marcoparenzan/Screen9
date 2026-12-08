@@ -1,13 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <IsPackable>true</IsPackable>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>qbs</ToolCommandName>
     <PackageId>QBSharp.Cli</PackageId>
-    <Version>0.7.0-alpha.4</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>QBSharp AST scripting CLI and QuickBASIC editor with opt-in RalfAI: run, repl, edit, new and test.</Description>
   </PropertyGroup>
@@ -16,8 +13,12 @@
     <ProjectReference Include="../QBSharp.QBasic/QBSharp.QBasic.csproj" />
     <ProjectReference Include="../QBSharp.AI/QBSharp.AI.csproj" />
     <ProjectReference Include="../QBSharp.StandardLibrary/QBSharp.StandardLibrary.csproj" />
+    <ProjectReference Include="../QBSharp.Screen9Bindings/QBSharp.Screen9Bindings.csproj" />
     <PackageReference Include="Spectre.Console" Version="0.54.0" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <None Include="../../docs/qbsharp/README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>
+
+
+

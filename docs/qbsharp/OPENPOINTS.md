@@ -1,4 +1,14 @@
-﻿# Open points
+# Open points
+
+## 2026-12-08: back into Screen9
+
+- Full test run: 738 passed, 4 failed. The same four failed in the standalone repository before the move: two `RedirectedEditorRefusesWithoutAnsiOrCreatingFiles`,
+  `RasterBasFixturePassesInRedirectedCliWithoutAnsiAudioOrFiles`, `OriginalGorillasIntroWaitAcceptsKeyWithoutExhaustingInteractiveBudget`.
+- Web Release build and AOT publish need the `wasm-tools` workload for .NET 11 (not installed): not verified.
+- Blazor analyzers BL0012/BL0016 and ASPDEPR011 are warnings, not errors, until reviewed.
+- Nothing packed: the feed and the global `qbs` tool still hold the previous version.
+- A public clone cannot restore `MathemaSharp.Core`, `CodeSharp`, `RalfAI.Providers` (local feed only).
+
 
 ## Latest gate: global tool 0.7.0-alpha.4 installed
 
@@ -295,3 +305,15 @@ The pixel window, raster text, PLAY/speaker, keyboard and the sprite codec are n
 ## Pauses in QBasic games: QBS_TIMER_WAIT_SCALE=auto (2026-10-22)
 GORILLA.BAS measures the speed of the machine by counting the turns of an empty loop in half a second (`CalcDelay` → `MachSpeed`) and then waits `MachSpeed * t / SPEEDCONST` seconds (`Rest`), with `SPEEDCONST = 500` calibrated on a PC of the era. This interpreter counts up to ~500,000 turns: every pause lasted tens of times too long (one banana step: seconds instead of 20 ms; measured: CalcDelay + 10 × `Rest(.02)` = 13 s instead of ~0.7 s). It was the cause of the "terrible performance" of GORILLA.BAS, on the desktop as on the web; the Python port uses nominal times and did not suffer from it.
 `QBasicRunPolicy.CalibratedTimerWaitScale` measures once per process the same `CalcDelay` (four rounds, keeping the fastest: the first ones run on a cold JIT, ~5 times slower) and returns `500 / turns`; `QBS_TIMER_WAIT_SCALE=auto` uses it in the CLI, and now the editor also reads `QBS_TIMER_WAIT_SCALE` (`EditorApplication.TimerWaitScale`, `EditorRunner(timerWaitScale:)`). With the calibration: 738 ms instead of ~700 expected. The default is unchanged (1, original execution) for the CLI; the web site always uses the calibration. As for `TimerWaitScale`, it scales only empty TIMER wait loops, not CalcDelay or anything else.
+
+## Open: QBasic devices and Screen9
+
+- Move the QBasic dialect devices (Devices.cs, QBasicSpriteCodec, PresentText/PresentGraphics/Audio callbacks) behind an interface, so QBSharp.QBasic no longer references Screen9 directly.
+- Screen9 itself is still a net10 package (1.0.0); to be ported to net11 when Screen9 is reorganised.
+
+
+## Open: CodeSharp adapter
+
+- `QBSharpLanguage` does not bind StandardLibraryHost (Json/Yaml/File/Ui/Screen/PC); add an opt-in constructor parameter.
+- Only the modern dialect is exposed; the QBasic dialect would be a second `ILanguage`.
+

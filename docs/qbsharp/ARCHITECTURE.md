@@ -169,3 +169,14 @@ TimerWaitScale scales the threshold only of pure empty elapsed-TIMER loops; the 
 
 ## Presenter double buffering
 PixelWindowBackBuffer owns the DC/bitmap on the UI thread: it composes palette/frame and black bands off-screen, presents via BitBlt, recreates on resize and frees on close. An expose without a new snapshot reuses the already composed backbuffer. PixelWindow distinguishes Present (dirty) from Refresh (flush only if dirty), avoiding RGB snapshots while idle. The runtime's RefreshDisplay keeps flushing during timers without simulating new graphics instructions. The limit of about 30 Hz remains; no vsync guarantee nor atomic synchronisation of several BASIC primitives. `PixelWindow` can scale by whole multiples only (`IntegerScale`) and is DPI aware; see docs/engine.
+
+## Repository layout (autonomous repo, .NET 11)
+
+QBSharp was imported from Screen9 and is now a standalone repository like PySharp and MatSharp: `src/QBSharp.slnx`, central `Directory.Build.props` (net11.0, build output in `D:\Dev\BuildArtifacts\QBSharp`, packages in `D:\Dev\NuGetLocalFeed`), MIT licence.
+Screen9 is consumed as the NuGet package `Screen9` 1.0.0 (not a project reference). The script bindings backed by Screen9 (`Screen.*` cell canvas, `PC.*` CGA/EGA/VGA framebuffer) live in the separate assembly **QBSharp.Screen9Bindings**; `QBSharp.StandardLibrary` only knows the `IStandardLibraryExtension` hook. Use `Screen9Library.CreateHost(...)` (or `Screen9Library.For(renderer)` with DI) to get a host that includes them. The QBasic dialect devices (`QBSharp.QBasic/Devices.cs`, sprite codec, engine callbacks) still use Screen9 types directly. Moving them behind an interface is an open point.
+Packages: `QBSharp.Core` (library) and `QBSharp.Cli` (tool `qbs`). Statements elsewhere in this document that say net10 are historical.
+
+## CodeSharp adapter
+
+`QBSharp.CodeSharp` implements the CodeSharp contract (`QBSharpLanguage : ILanguage`, id `qbsharp`, extension `.bas`) on top of `ScriptEngine`. The interpreter does not depend on CodeSharp; only this adapter does. `Print` is bound to `SessionOptions.Output`; the standard library (Json, File, Ui, Screen, PC) is not wired into the adapter yet (see OPENPOINTS). Tests: `CodeSharpAdapterTests`.
+

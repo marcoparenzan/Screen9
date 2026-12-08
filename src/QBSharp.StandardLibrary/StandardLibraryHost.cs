@@ -20,34 +20,38 @@ public sealed record StandardLibraryOptions
 public sealed class StandardNamespace : IScriptMemberProvider
 {
     private readonly Dictionary<string, HostFunction> functions = new(StringComparer.OrdinalIgnoreCase);
-    internal void Add(string name, HostFunction function) => functions.Add(name, async (context, args) =>
+    public void Add(string name, HostFunction function) => functions.Add(name, async (context, args) =>
     { context.CancellationToken.ThrowIfCancellationRequested(); var value = await function(context, args).ConfigureAwait(false); context.CancellationToken.ThrowIfCancellationRequested(); return value; });
     public object? GetMember(string name) => name.Equals("Names", StringComparison.OrdinalIgnoreCase) ? functions.Keys.Order(StringComparer.OrdinalIgnoreCase).ToList()
         : functions.TryGetValue(name, out var function) ? function : throw new KeyNotFoundException($"Unknown library function '{name}'.");
     public void SetMember(string name, object? value) => throw new InvalidOperationException("Standard library members are read-only.");
 }
 
+/// <summary>A script namespace contributed by another assembly (for example the Screen9 bindings).</summary>
+public interface IStandardLibraryExtension { string Name { get; } StandardNamespace Create(); }
+
 /// <summary>Explicit embedding opt-in; the CLI registers these namespaces for each new session.</summary>
 public sealed class StandardLibraryHost
 {
     private readonly StandardLibraryOptions options;
     private readonly ITextUi ui;
-    private readonly ICanvasRenderer? renderer;
+    private readonly IReadOnlyList<IStandardLibraryExtension> extensions;
     public FileServices Files { get; }
     public JsonCodec Json { get; }
     public YamlCodec Yaml { get; }
-    public StandardLibraryHost(StandardLibraryOptions? options = null, ITextUi? ui = null, ICanvasRenderer? renderer = null)
+    public StandardLibraryHost(StandardLibraryOptions? options = null, ITextUi? ui = null, IEnumerable<IStandardLibraryExtension>? extensions = null)
     {
-        this.renderer = renderer; this.options = options ?? new(); this.ui = ui ?? new UnconfiguredTextUi();
+        this.extensions = extensions?.ToList() ?? []; this.options = options ?? new(); this.ui = ui ?? new UnconfiguredTextUi();
         Files = new(this.options.Files); Json = new(this.options.Serialization); Yaml = new(this.options.Serialization);
     }
     public async ValueTask<HostBindings> CreateBindingsAsync(CancellationToken token = default)
     {
         token.ThrowIfCancellationRequested(); var bindings = new HostBindings();
         bindings.SetValue("Json", SerializationGroup(false)); bindings.SetValue("Yaml", SerializationGroup(true));
-        bindings.SetValue("File", FileGroup()); bindings.SetValue("Directory", DirectoryGroup()); bindings.SetValue("Path", PathGroup()); bindings.SetValue("Ui", UiGroup());
+        bindings.SetValue("File", FileGroup()); bindings.SetValue("Directory", DirectoryGroup()); bindings.SetValue("Path", PathGroup()); bindings.SetValue("Ui", UiGroup()); bindings.SetValue("Math", MathLibrary.Create());
         var config = options.LoadConfiguration ? await ConfigurationData.LoadAsync(Files, Yaml, token).ConfigureAwait(false) : new ConfigurationData(new DynamicRecord([]), null);
-        bindings.SetValue("Screen", CanvasBindings.Create(renderer)); bindings.SetValue("PC", PCCanvasBindings.Create(renderer)); bindings.SetValue("Config", config); return bindings;
+        foreach (var extension in extensions) bindings.SetValue(extension.Name, extension.Create());
+        bindings.SetValue("Config", config); return bindings;
     }
     private static void Count(IReadOnlyList<object?> args, int min, int max)
     { if (args.Count < min || args.Count > max) throw new ArgumentException($"Expected {min}..{max} arguments."); }
@@ -145,6 +149,7 @@ public static class StandardLibraryServiceCollectionExtensions
     public static IServiceCollection AddQBSharpStandardLibrary(this IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services); services.TryAddSingleton<StandardLibraryOptions>(); services.TryAddSingleton<ITextUi, UnconfiguredTextUi>();
-        services.TryAddTransient<StandardLibraryHost>(p => new(p.GetRequiredService<StandardLibraryOptions>(), p.GetRequiredService<ITextUi>(), p.GetService<ICanvasRenderer>())); return services;
+        services.TryAddTransient<StandardLibraryHost>(p => new(p.GetRequiredService<StandardLibraryOptions>(), p.GetRequiredService<ITextUi>(), p.GetServices<IStandardLibraryExtension>())); return services;
     }
 }
+

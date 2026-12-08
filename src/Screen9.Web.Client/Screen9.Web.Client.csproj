@@ -1,10 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
+    <!-- New .NET 11 Blazor analyzers (unguarded JS interop, redundant StateHasChanged): visible as warnings, not errors, until reviewed. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);BL0012;BL0016</WarningsNotAsErrors>
     <!-- JSHost/JSImport are browser-only, and this assembly only runs there (the server just reads its types). -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
@@ -16,13 +18,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.13" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
     <ProjectReference Include="../Screen9/Screen9.csproj" />
     <ProjectReference Include="../../samples/csharp/Demos/Core/Screen9.DemosCore.csproj" />
     <ProjectReference Include="../../samples/csharp/RallyX/RallyXCore.csproj" />
     <ProjectReference Include="../../samples/csharp/Gorilla/GorillasCore.csproj" />
     <ProjectReference Include="../QBSharp.QBasic/QBSharp.QBasic.csproj" />
     <ProjectReference Include="../QBSharp.StandardLibrary/QBSharp.StandardLibrary.csproj" />
+    <ProjectReference Include="../QBSharp.Screen9Bindings/QBSharp.Screen9Bindings.csproj" />
     <!-- PySharp (Python in C#), from ../../LocalFeed (see LocalFeed/README.md): 2.6.0 has RunAsync, which waits instead of blocking a thread. -->
     <PackageReference Include="PySharp.Interpreter" Version="2.6.0" />
   </ItemGroup>

@@ -3,6 +3,7 @@ using System.Text;
 using Microsoft.JSInterop;
 using QBSharp.Core.Diagnostics;
 using QBSharp.Core.Hosting;
+using QBSharp.Screen9Bindings;
 using QBSharp.StandardLibrary;
 using QBSharp.StandardLibrary.UI;
 
@@ -20,7 +21,7 @@ public static class BrowserQbs
         {
             using var sink = new LineWriter(output);
             var console = new TextConsole(sink);
-            var bindings = await new StandardLibraryHost(new StandardLibraryOptions { LoadConfiguration = false }, new BrowserUi(js, sink, output),
+            var bindings = await Screen9Library.CreateHost(new StandardLibraryOptions { LoadConfiguration = false }, new BrowserUi(js, sink, output),
                 new TextCanvasRenderer(sink, new(300, 100))).CreateBindingsAsync(token);
             bindings.SetValue("Args", Array.Empty<string>());
             bindings.RegisterFunction("Print", (_, args) =>

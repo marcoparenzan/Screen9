@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>QBSharp adapter for the CodeSharp language contract (ILanguage / ILanguageSession).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../QBSharp.Core/QBSharp.Core.csproj" />
+    <PackageReference Include="CodeSharp" Version="0.1.0-net11-preview.1" />
+  </ItemGroup>
+</Project>

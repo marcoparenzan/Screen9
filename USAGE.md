@@ -7,7 +7,7 @@ Quick start for the whole repository. Per-part details live in [docs/engine](doc
 
 | For | You need |
 |---|---|
-| Everything | the .NET SDK (the projects target `net10.0`) |
+| Everything | the .NET SDK (the projects target `net11.0`; the .NET 11 SDK is required) |
 | Pixel windows (`PixelWindow`: Gorillas, Rally-X, QBSharp graphics) | Windows (GDI); elsewhere use the web site or the ANSI renderer |
 | Python version of Gorillas | [PySharp](https://github.com/marcoparenzan/PySharp) and the `screen9` wheel (see below) |
 | Regenerating the Rally-X art | Python 3 with Pillow, and the original RallyX project folder |

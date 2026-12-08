@@ -1,7 +1,9 @@
-﻿using Screen9;
+using Screen9;
 using QBSharp.StandardLibrary.Serialization;
 
-namespace QBSharp.StandardLibrary.UI;
+using QBSharp.StandardLibrary;
+
+namespace QBSharp.Screen9Bindings;
 
 internal static class PCCanvasBindings
 {
@@ -72,3 +74,4 @@ internal static class PCCanvasBindings
         return group;
     }
 }
+

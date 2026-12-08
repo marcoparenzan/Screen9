@@ -1,4 +1,5 @@
-﻿using Screen9;
+using QBSharp.Screen9Bindings;
+using Screen9;
 using System.Diagnostics;
 using QBSharp.Cli;
 using QBSharp.Cli.Editor;
@@ -20,7 +21,7 @@ public sealed class PCCanvasBindingTests
     public async Task WrapperUsesPackagedDerivedCanvasAndAllBasicGraphics()
     {
         var renderer=new Renderer();
-        await using var session=new ScriptEngine().CreateSession(await new StandardLibraryHost(new(){LoadConfiguration=false},renderer:renderer).CreateBindingsAsync());
+        await using var session=new ScriptEngine().CreateSession(await Screen9Library.CreateHost(new(){LoadConfiguration=false},renderer:renderer).CreateBindingsAsync());
         await session.ExecuteAsync(new("""
             Dim c = PC.Create(9)
             PC.Clear(c, 0)
@@ -49,7 +50,7 @@ public sealed class PCCanvasBindingTests
     [Fact]
     public async Task CgaVgaPagesMemorySnapshotsAndRasterAliasesAreAvailable()
     {
-        await using var session=new ScriptEngine().CreateSession(await new StandardLibraryHost(new(){LoadConfiguration=false}).CreateBindingsAsync());
+        await using var session=new ScriptEngine().CreateSession(await Screen9Library.CreateHost(new(){LoadConfiguration=false}).CreateBindingsAsync());
         await session.ExecuteAsync(new("""
             Dim cga = PC.Create(1)
             PC.CgaPalette(cga, 0, True, 4)
@@ -86,7 +87,7 @@ public sealed class PCCanvasBindingTests
     [InlineData("c.VideoMode.Linear = True")]
     public async Task InvalidCallsRetainSourceDiagnostics(string expression)
     {
-        await using var session=new ScriptEngine().CreateSession(await new StandardLibraryHost(new(){LoadConfiguration=false}).CreateBindingsAsync());
+        await using var session=new ScriptEngine().CreateSession(await Screen9Library.CreateHost(new(){LoadConfiguration=false}).CreateBindingsAsync());
         await session.ExecuteAsync(new("Dim c = PC.Create(9)\nDim img = PC.Get(c,0,0,1,1)"));
         var error=await Assert.ThrowsAsync<ScriptRuntimeException>(async()=>await session.ExecuteAsync(new(expression,"pc.bas")));
         Assert.Equal("QBS2001",error.Diagnostic.Code); Assert.Equal("pc.bas",error.Diagnostic.Span.File);
@@ -95,7 +96,7 @@ public sealed class PCCanvasBindingTests
     public async Task ProjectionUsesVisualPageAndCancellationDoesNotRender()
     {
         var renderer=new Renderer();
-        await using var session=new ScriptEngine().CreateSession(await new StandardLibraryHost(new(){LoadConfiguration=false},renderer:renderer).CreateBindingsAsync());
+        await using var session=new ScriptEngine().CreateSession(await Screen9Library.CreateHost(new(){LoadConfiguration=false},renderer:renderer).CreateBindingsAsync());
         await session.ExecuteAsync(new("Dim c = PC.Create(7)\nPC.PSet(c,0,0,4)\nPC.Active(c,1)\nPC.PSet(c,0,0,2)"));
         Assert.Equal('4',Assert.IsType<string[]>(await session.EvaluateAsync(new("PC.Ascii(c,1,1)")))[0][0]);
         await session.ExecuteAsync(new("PC.Visual(c,1)")); Assert.Equal('2',Assert.IsType<string[]>(await session.EvaluateAsync(new("PC.Ascii(c,1,1)")))[0][0]);
@@ -122,3 +123,4 @@ public sealed class PCCanvasBindingTests
         Assert.Equal(0,process.ExitCode); Assert.Empty(await errors); Assert.Contains(expected,await output);
     }
 }
+

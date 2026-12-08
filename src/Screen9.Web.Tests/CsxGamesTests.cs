@@ -11,9 +11,9 @@ public sealed class CsxGamesTests
     {
         get
         {
-            var dir = new DirectoryInfo(AppContext.BaseDirectory);
+            var dir = new DirectoryInfo(SourceDirectory()); // build output may live outside the repository
             while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Screen9.slnx"))) dir = dir.Parent;
-            return dir?.FullName ?? throw new InvalidOperationException("Screen9.slnx not found above " + AppContext.BaseDirectory);
+            return dir?.FullName ?? throw new InvalidOperationException("Screen9.slnx not found above " + SourceDirectory());
         }
     }
 
@@ -76,4 +76,6 @@ public sealed class CsxGamesTests
         var globals = new GameGlobals { ReadKey = () => { cts.Cancel(); cts.Token.ThrowIfCancellationRequested(); return ""; } };
         Assert.Equal("Canceled", await CsxRunner.RunAsync("ReadKey();", "stop.csx", globals, cts.Token));
     }
+
+    private static string SourceDirectory([System.Runtime.CompilerServices.CallerFilePath] string path = "") => Path.GetDirectoryName(path)!;
 }

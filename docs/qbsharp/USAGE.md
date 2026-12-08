@@ -1,4 +1,18 @@
-﻿# QBSharp usage — phase 7
+# QBSharp usage — phase 7
+
+## Math library (modern QBS dialect)
+
+The standard library has a read-only `Math` namespace, computed by MathemaSharp. Results are `Double`; a NaN or infinite result is an error.
+
+```vb
+Print(Math.Sqrt(2), Math.Hypot(3, 4), Math.Erf(1))
+Print(Math.Round(2.5), Math.Round(1.2345, 2))   ' halves go to even
+Print(Math.Pi())                                ' constants are functions: Pi(), E(), Tau()
+```
+
+Functions: `Sqrt Cbrt Hypot Pow Exp Expm1 Log Log10 Log2 Log1p Sin Cos Tan Asin Acos Atan Atan2 Sinh Cosh Tanh Erf Erfc Gamma LogGamma
+Abs Floor Ceiling Truncate Sign Min Max Round`. `Math.Names` lists them. `Log(x, base)` takes an optional base. The QBasic dialect keeps its own functions.
+
 
 ## Starting and the tool
 

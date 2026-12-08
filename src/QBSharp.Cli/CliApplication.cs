@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+using QBSharp.Screen9Bindings;
+using System.Globalization;
 using QBSharp.QBasic;
 using Screen9;
 using QBSharp.AI;
@@ -66,7 +67,7 @@ public sealed class CliApplication
         this.logger = logger ?? NullLogger<CliApplication>.Instance;
         this.scriptConsole = scriptConsole ?? new TextConsole(console.Profile.Out.Writer, this.input, interactive);
         ICanvasRenderer renderer = OperatingSystem.IsWindows() && interactive && !Console.IsOutputRedirected ? new WindowsConsoleRenderer() : new TextCanvasRenderer(this.scriptConsole.Output, new(300, 100));
-        canvasRenderer = renderer; this.standardLibrary = standardLibrary ?? new StandardLibraryHost(ui: new ConsoleLibTextUi(this.scriptConsole), renderer: renderer);
+        canvasRenderer = renderer; this.standardLibrary = standardLibrary ?? Screen9Library.CreateHost(ui: new ConsoleLibTextUi(this.scriptConsole), renderer: renderer);
     }
     private static string Format(object? value) => Convert.ToString(value, CultureInfo.InvariantCulture) ?? "";
     private void Output(string text) { console.Write(new LiteralOutput(text)); console.WriteLine(); }
@@ -257,3 +258,5 @@ public sealed class CliApplication
         else await session.ExecuteAsync(source, token);
     }
 }
+
+

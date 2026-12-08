@@ -5,6 +5,8 @@
   </Folder>
   <Folder Name="/qbsharp/">
     <Project Path="src/QBSharp.Core/QBSharp.Core.csproj" />
+    <Project Path="src/QBSharp.CodeSharp/QBSharp.CodeSharp.csproj" />
+    <Project Path="src/QBSharp.Screen9Bindings/QBSharp.Screen9Bindings.csproj" />
     <Project Path="src/QBSharp.QBasic/QBSharp.QBasic.csproj" />
     <Project Path="src/QBSharp.StandardLibrary/QBSharp.StandardLibrary.csproj" />
     <Project Path="src/QBSharp.AI/QBSharp.AI.csproj" />

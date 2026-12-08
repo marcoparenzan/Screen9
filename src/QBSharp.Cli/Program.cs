@@ -1,3 +1,4 @@
+using QBSharp.Screen9Bindings;
 using System.Text;
 using Screen9;
 using QBSharp.AI;
@@ -36,6 +37,7 @@ try
     builder.Services.AddSingleton<ITextUi>(new ConsoleLibTextUi(scriptConsole));
     ICanvasRenderer renderer = OperatingSystem.IsWindows() && !Console.IsOutputRedirected ? new WindowsConsoleRenderer() : new TextCanvasRenderer(Console.Out, new(300, 100));
     builder.Services.AddSingleton(renderer);
+foreach (var extension in Screen9Library.For(renderer)) builder.Services.AddSingleton(extension);
     builder.Services.AddQBSharpStandardLibrary();
     var errors = AnsiConsole.Create(new AnsiConsoleSettings { Ansi = AnsiSupport.Detect, Out = new AnsiConsoleOutput(Console.Error) });
     builder.Services.AddSingleton<IAnsiConsole>(output);
@@ -46,3 +48,5 @@ try
     return await host.Services.GetRequiredService<CliApplication>().RunAsync(args, cancellation.Token);
 }
 finally { Console.CancelKeyPress -= cancel; }
+
+

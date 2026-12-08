@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <LangVersion>14.0</LangVersion>
-    <Version>1.0.0</Version>
+    <Version>1.1.0-net11-preview.1</Version>
     <PackageId>Screen9</PackageId>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -17,8 +17,6 @@
     <None Include="Fonts/LICENSE.TXT;Fonts/SOURCE.TXT" Pack="true" PackagePath="fonts/" />
     <!-- Licenza e attribuzione dei font copiate anche nell'output di chi usa il pacchetto (CC BY-SA: accompagnano la DLL con i font). -->
     <None Include="Fonts/LICENSE.TXT;Fonts/SOURCE.TXT" Pack="true" PackagePath="contentFiles/any/any/Screen9.Fonts/" PackageCopyToOutput="true" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
     <InternalsVisibleTo Include="Screen9.Tests" />
   </ItemGroup>
 </Project>
