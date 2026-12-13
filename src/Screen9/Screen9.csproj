@@ -10,6 +10,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);1591</NoWarn>
     <Description>Canvas a celle e framebuffer PCCanvas CGA/EGA/VGA indicizzato, con renderer Windows a double buffering e renderer ANSI truecolor a mezzo blocco. Include le ROM font IBM EGA/VGA (CC BY-SA 4.0, vedi fonts/LICENSE.TXT).</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
   <ItemGroup>
     <None Include="../../docs/engine/README.md" Pack="true" PackagePath="/" />
