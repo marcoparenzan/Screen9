@@ -18,6 +18,8 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <None Include="../../docs/qbsharp/README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
+  <!-- THIRD-PARTY-NOTICES.md in the tool package; the generator belongs to the suite. -->
+  <Import Project="D:\Dev\Science\ScienceSharp\notices\ThirdPartyNotices.targets" />
 </Project>
 
 
